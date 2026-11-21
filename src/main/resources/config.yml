@@ -1,0 +1,264 @@
+# ============================================================
+#  死亡互换 DeathSwap 配置文件
+#  兼容 Spigot / Paper 1.20.x ~ 1.21.x
+#  修改后执行 /ds reload 生效（无需重启服务器）
+# ============================================================
+
+auto-start:
+  # 是否启用「在线人数达到要求后自动开局」
+  enabled: true
+
+  # 自动开局所需的最少在线玩家数
+  min-players: 3
+
+  # 达到这个人数直接进入 15 秒开局倒计时
+  # 人数在 min-players ~ fast-start-players 之间时，先进入 waiting-seconds 等待期
+  fast-start-players: 5
+
+  # 等待玩家加入的时间（秒），等满后进入 15 秒开局倒计时
+  waiting-seconds: 90
+
+  # 开局倒计时（秒）
+  countdown-seconds: 15
+
+  # 一局结束后，距离下一局自动开局的最短间隔（秒）
+  # 防止上一局刚结束就立刻接着开下一局
+  cooldown-seconds: 60
+
+border:
+  # 等待期间的世界边界大小（格），一般收在出生点附近
+  waiting-size: 10
+
+  # 开局后随机生成的边界大小范围（格）
+  game-min-size: 3000
+  game-max-size: 5000
+
+game:
+  # 两次「互换位置」之间的间隔（秒）
+  swap-interval-seconds: 300
+
+  # 随机交换间隔：开启后每轮在 min~max 之间随机
+  swap-interval-random: false
+  swap-interval-min-seconds: 240
+  swap-interval-max-seconds: 300
+
+  # 交换次数越多，间隔一点点收紧：每次交换后减少 step-seconds，最低到 min-seconds
+  interval-decay:
+    enabled: true
+    step-seconds: 15
+    min-seconds: 60
+
+  # 交换前多少秒开始警告（动作栏倒计时 + 音效）
+  swap-warning-seconds: 5
+
+  # 交换完成后的无伤保护（秒）；0 = 传送后立刻可以受伤
+  swap-protection-seconds: 0
+
+  # 开局准备时间（秒）：这段时间内玩家之间不能 PvP，时间到后自动开启
+  pvp-grace-seconds: 90
+
+  # 开局分散：以出生点为中心，随机传送到这个半径区间（格）
+  # 实际半径会被世界边界限制
+  spread:
+    min-radius: 300
+    max-radius: 1200
+
+  # 开局把时间设为白天、天气设为晴朗，减少随机性
+  fix-weather: true
+
+music:
+  # 交换倒计时音乐：用原版音符盒音效还原旋律，不依赖数据包或资源包
+  enabled: true
+
+  # 音量（0.0 ~ 1.0）
+  volume: 1.0
+
+  # 音乐在「距离交换」还剩多少秒时开始（原速播放，不拉伸）
+  # 曲子约 6 秒，建议保持 6，这样最后一个音符正好落在交换那一刻
+  lead-seconds: 6
+
+  # 倒计时剩余多少秒以内时，每秒播报一次
+  broadcast-each-second-below: 5
+
+tab:
+  # 安装 TAB 插件时，通过其 VanishIntegration 扩展点让观战者从 TAB 列表隐藏
+  # 只影响 TAB 列表，不影响世界内实体可见性（观战者仍能看存活玩家）
+  vanish-hook: true
+
+scoreboard:
+  # 是否开启侧边栏计分板
+  enabled: true
+  # 计分板上显示的「玩家：xx/15」里的最大人数
+  max-players: 15
+
+  # 计分板底部显示的服务器域名（预留字段，填你的服务器地址）
+  # 留空或删掉这一行时默认显示 mc.minecraft.net
+  server-domain: "mc.minecraft.net"
+
+  # 标题帧动画（思路来自 BedwarsScoreBoardAddon 的 title 轮播）
+  title-animation:
+    enabled: true
+    # 每帧停留的 tick 数（20 tick = 1 秒，4 ≈ 5 帧/秒）
+    interval-ticks: 4
+    # 按顺序轮播，颜色代码用 &
+    frames:
+      - "&e&l死亡互换"
+      - "&6&l死亡互换"
+      - "&e&l死&6&l亡互换"
+      - "&6&l死&e&l亡互换"
+      - "&e&l死亡&6&l互换"
+      - "&6&l死亡&e&l互换"
+      - "&e&l死亡互&6&l换"
+      - "&6&l死亡互&e&l换"
+
+  # 计分板内容模板（留空 / 删掉则使用内置固定布局）
+  # 可用变量：{date} {players} {max} {swap_count} {status} {domain} {mode} {world} {version}
+  lines:
+    - "&8&m----------------------"
+    - "&7{date}"
+    - ""
+    - "&f在线玩家： &a{players}&7/&a{max}"
+    - "&f存活玩家： &e{alive}"
+    - "&f地图： &a{world}"
+    - ""
+    - "&f交换次数： &e{swap_count}"
+    - "{pvp_grace}"
+    - "{status}"
+    - ""
+    - "&8&m----------------------"
+    - "&e {domain}"
+
+# 对局结束时的结算统计（移植自 BedwarsScoreBoardAddon 的 overstats）
+# 可用变量：
+# {winner}            胜者名字
+# {players}           存活玩家列表
+# {winner_players}    同上
+# {date}              日期
+# {first_killer} {first_kills}    击杀榜第一
+# {second_killer} {second_kills}  击杀榜第二
+# {third_killer} {third_kills}    击杀榜第三
+overstats:
+  enabled: true
+  message:
+    - "&8&m━━━━━━━━━━━━━━━━━━━━━━━━"
+    - ""
+    - "        &e&l死亡互换"
+    - ""
+    - "        &f胜者： &6{winner}"
+    - "        &f存活： &e{players}"
+    - ""
+    - "&8&m━━━━━━━━━━━━━━━━━━━━━━━━"
+
+# 开局 / 胜利 / 淘汰的屏幕标题
+titles:
+  start:
+    enabled: true
+    # 开局标题延后多少 tick 播放（避开传送瞬间，避免动画被顶掉）
+    delay-ticks: 10
+    # title 可以写单个字符串，也可以写成帧列表（逐帧动画）
+    # interval-ticks：每帧间隔 tick（也兼容写法 interval）
+    interval-ticks: 4
+    title:
+      - "&c&l游        戏        开        始"
+      - "&c&l游       戏       开       始"
+      - "&c&l游      戏      开      始"
+      - "&c&l游     戏     开     始"
+      - "&c&l游    戏    开    始"
+      - "&c&l游   戏   开   始"
+      - "&c&l游  戏  开  始"
+      - "&c&l游 戏 开 始"
+      - "&c&l游戏开始"
+    subtitle: "&f游戏开始，收集资源并布置陷阱！"
+    fade-in: 10
+    stay: 60
+    fade-out: 10
+  victory:
+    enabled: true
+    title: "&6&l胜利"
+    subtitle: "&e{player} &f获得了本局胜利！"
+    fade-in: 10
+    stay: 70
+    fade-out: 20
+  eliminated:
+    enabled: true
+    title: "&c&l你被淘汰了"
+    subtitle: "&7已进入观战模式"
+    fade-in: 5
+    stay: 50
+    fade-out: 10
+
+protection:
+  # 游戏开始前（空闲与倒计时阶段）禁止玩家破坏方块
+  # 对局开始后自动解除限制
+  block-break-before-start: true
+
+  # 游戏开始前禁止玩家之间 PvP（含弓箭/雪球/药水等投掷物）
+  # 对局开始后自动解除限制
+  pvp-before-start: true
+
+celebration:
+  # 冠军附近放的烟花数量，0 = 关闭
+  fireworks: 5
+
+restart:
+  # 一局正常结束后是否自动重启服务器
+  enabled: true
+
+  # 重启前倒计时（秒）
+  countdown-seconds: 15
+
+  # 倒计时结束时执行的控制台指令；留空 = 直接关闭服务器
+  # 留空时由面板 / 启动脚本负责重新拉起（也可以顺便重置地图）
+  # 填 "restart" 则使用 Spigot 自带重启，需要配置 spigot.yml 的 settings.restart-script
+  command: ""
+
+bungee:
+  # 是否开启给 BungeeCord 端的状态查询接口
+  enabled: true
+
+  # 本插件接收查询的插件消息通道
+  status-channel: "deathswap:status"
+
+  # BungeeCord 转发通道，一般不用改
+  proxy-channel: "BungeeCord"
+
+  # 回复的目标子服名；留空则原路回复给发起查询的连接
+  reply-server: ""
+
+spectator:
+  # 死亡后是否发放观战物品（指南针 + 返回大厅）
+  items: true
+
+  teleporter:
+    # 放在第几格（1-9）
+    slot: 1
+    name: "&b传送指南针"
+    lore:
+      - "&7右键打开存活玩家列表"
+      - "&7选择一名玩家传送观战"
+
+  lobby:
+    # 放在第几格（1-9）
+    slot: 9
+    # 物品材质，Paper 服可用 PAPER
+    material: PAPER
+    name: "&e返回大厅"
+    lore:
+      - "&7右键返回上一级服务器"
+    # 方式一：BungeeCord 子服名（填了优先用这个）
+    server: ""
+    # 方式二：控制台指令，{player} 会替换成玩家名
+    command: ""
+
+world:
+  # 每次服务器启动前删除世界目录，让服务端用新的随机种子重新生成
+  # 需要 server.properties 里 level-seed 留空才会随机；正式服不想每次换图就改成 false
+  reset-on-start: true
+
+  # 强制把 server.properties 的 level-seed 清空（插件在启动时写回）
+  # 这样即使面板/模板里配了固定种子，之后的启动也会生成新地图
+  force-empty-seed: true
+
+general:
+  # 调试模式：在控制台输出更多运行信息
+  debug: false

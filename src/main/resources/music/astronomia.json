@@ -1,0 +1,369 @@
+{
+ "lengthTicks": 120.0,
+ "notes": [
+  {
+   "t": 0.0,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 0.943874
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 0.943874
+    }
+   ]
+  },
+  {
+   "t": 4.444,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 0.943874
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 0.943874
+    }
+   ]
+  },
+  {
+   "t": 8.889,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 0.943874
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 0.943874
+    }
+   ]
+  },
+  {
+   "t": 13.333,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 0.943874
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 0.943874
+    }
+   ]
+  },
+  {
+   "t": 17.778,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.189207
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.189207
+    }
+   ]
+  },
+  {
+   "t": 22.222,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.189207
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.189207
+    }
+   ]
+  },
+  {
+   "t": 26.667,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.189207
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.189207
+    }
+   ]
+  },
+  {
+   "t": 31.111,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.189207
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.189207
+    }
+   ]
+  },
+  {
+   "t": 35.556,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.059463
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.059463
+    }
+   ]
+  },
+  {
+   "t": 40.0,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.059463
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.059463
+    }
+   ]
+  },
+  {
+   "t": 44.444,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.059463
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.059463
+    }
+   ]
+  },
+  {
+   "t": 48.889,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.059463
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.059463
+    }
+   ]
+  },
+  {
+   "t": 53.333,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.414214
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.414214
+    }
+   ]
+  },
+  {
+   "t": 57.778,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.414214
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.414214
+    }
+   ]
+  },
+  {
+   "t": 62.222,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.414214
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.414214
+    }
+   ]
+  },
+  {
+   "t": 66.667,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.414214
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.414214
+    }
+   ]
+  },
+  {
+   "t": 71.111,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.587401
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.587401
+    }
+   ]
+  },
+  {
+   "t": 75.556,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.587401
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.587401
+    }
+   ]
+  },
+  {
+   "t": 80.0,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.587401
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.587401
+    }
+   ]
+  },
+  {
+   "t": 84.444,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.587401
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.587401
+    }
+   ]
+  },
+  {
+   "t": 88.889,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.587401
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.587401
+    }
+   ]
+  },
+  {
+   "t": 93.333,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.587401
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.587401
+    }
+   ]
+  },
+  {
+   "t": 97.778,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.587401
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.587401
+    }
+   ]
+  },
+  {
+   "t": 102.222,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.587401
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.587401
+    }
+   ]
+  },
+  {
+   "t": 106.667,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.587401
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.587401
+    }
+   ]
+  },
+  {
+   "t": 111.111,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.587401
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.587401
+    }
+   ]
+  },
+  {
+   "t": 115.556,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.587401
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.587401
+    }
+   ]
+  },
+  {
+   "t": 120.0,
+   "sounds": [
+    {
+     "sound": "block.note_block.pling",
+     "pitch": 1.587401
+    },
+    {
+     "sound": "block.note_block.harp",
+     "pitch": 1.587401
+    }
+   ]
+  }
+ ]
+}

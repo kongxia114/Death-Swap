@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.deathswap</groupId>
+    <artifactId>DeathSwap</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>DeathSwap</name>
+    <description>死亡互换 - 兼容 Paper 与 Spigot 的小游戏插件</description>
+
+    <properties>
+        <java.version>17</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <!--
+            服务端 API 基线：1.20.1（兼容范围 1.20.1 ~ 26.3）。
+            刻意用「最老的受支持版本」编译：一旦误用了新版才有的 API，
+            编译期就会失败，避免在 1.20.1 服务器上出现 NoSuchMethodError。
+        -->
+        <spigot.version>1.20.1-R0.1-SNAPSHOT</spigot.version>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>spigotmc-repo</id>
+            <url>https://hub.spigotmc.org/nexus/content/repositories/snapshots/</url>
+        </repository>
+        <repository>
+            <id>sonatype</id>
+            <url>https://oss.sonatype.org/content/groups/public/</url>
+        </repository>
+        <repository>
+            <id>papermc</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
+        </repository>
+        <repository>
+            <id>placeholderapi</id>
+            <url>https://repo.helpch.at/releases/</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <!--
+            只编译于 Spigot API：代码中仅使用 org.bukkit.* 的 Bukkit 公共 API，
+            因此同一份 jar 可以同时运行在 Spigot 与 Paper 上。
+            不要 spawn 成 paper-api，否则容易误用 Paper 专有 API 导致 Spigot 端报错。
+        -->
+        <dependency>
+            <groupId>org.spigotmc</groupId>
+            <artifactId>spigot-api</artifactId>
+            <version>${spigot.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- 只是可选软依赖：没装 PlaceholderAPI 时插件照常运行 -->
+        <dependency>
+            <groupId>me.clip</groupId>
+            <artifactId>placeholderapi</artifactId>
+            <version>2.11.6</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- 可选软依赖：TAB 插件兼容（VanishIntegration 扩展点），没装 TAB 时不会加载 -->
+        <dependency>
+            <groupId>me.neznamy</groupId>
+            <artifactId>TAB</artifactId>
+            <version>6.2.1</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/TAB-6.2.1.jar</systemPath>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>${project.name}-${project.version}</finalName>
+
+        <resources>
+            <!-- plugin.yml 需要替换 ${project.version} -->
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+                <includes>
+                    <include>plugin.yml</include>
+                </includes>
+            </resource>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>false</filtering>
+                <excludes>
+                    <exclude>plugin.yml</exclude>
+                </excludes>
+            </resource>
+        </resources>
+
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <release>${java.version}</release>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.1</version>
+            </plugin>
+
+            <!--
+                mvn package 后把新 jar 投放到本地测试服的 plugins 目录；
+                地图重置单独放在 reset-dev-worlds 执行里，只有在 IDEA 启动运行配置时才会触发，
+                这样平时编译/打包不会把正在运行的服务端地图删掉。
+                测试服目录 run/ 已在 .gitignore 中忽略。
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>deploy-to-dev-servers</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <mkdir dir="${project.basedir}/run/1.20.1/plugins" />
+                                <mkdir dir="${project.basedir}/run/26.3/plugins" />
+                                <copy file="${project.build.directory}/${project.build.finalName}.jar"
+                                      tofile="${project.basedir}/run/1.20.1/plugins/DeathSwap.jar"
+                                      overwrite="true" />
+                                <copy file="${project.build.directory}/${project.build.finalName}.jar"
+                                      tofile="${project.basedir}/run/26.3/plugins/DeathSwap.jar"
+                                      overwrite="true" />
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <!--
+                            重置测试服地图：绑定在 package 上，这样即使 IDEA 缓存了旧的运行配置
+                            （Before launch 只有 package）也能生效。
+                            实际删除由 Java 工具类完成：会先检查服务端是否在运行，运行中则跳过，
+                            避免把正在使用的世界删掉。
+                        -->
+                        <id>reset-dev-worlds</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <java classname="com.deathswap.dev.WorldResetter"
+                                      fork="false" failonerror="false">
+                                    <classpath>
+                                        <pathelement location="${project.build.outputDirectory}" />
+                                    </classpath>
+                                    <arg value="${project.basedir}" />
+                                </java>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

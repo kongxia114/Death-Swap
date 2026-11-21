@@ -1,0 +1,24 @@
+name: DeathSwap
+version: '${project.version}'
+main: com.deathswap.DeathSwapPlugin
+api-version: '1.20'
+authors: [ DeathSwap ]
+description: 死亡互换 - 兼容 Paper 与 Spigot 的小游戏插件
+website: https://github.com/
+softdepend: [PlaceholderAPI, TAB]
+
+commands:
+  deathswap:
+    description: 死亡互换主指令
+    usage: /deathswap help
+  ds:
+    description: 死亡互换短指令（等同 /deathswap）
+    usage: /ds help
+
+permissions:
+  deathswap.admin:
+    description: 开始 / 结束游戏、重载配置
+    default: op
+  deathswap.use:
+    description: 查看游戏状态与帮助
+    default: true

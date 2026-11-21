@@ -1,0 +1,206 @@
+# ============================================================
+#  死亡互换 消息文件
+#  支持 & 颜色代码 与 &#RRGGBB 十六进制颜色
+#  可用占位符见各条注释，修改后执行 /ds reload 生效
+# ============================================================
+
+prefix: "&8[&c死亡互换&8] &r"
+
+general:
+  # 无权限
+  no-permission: "&c你没有权限执行这个操作。"
+  # 仅玩家可执行
+  player-only: "&c该指令只能由玩家执行。"
+  # 未知子指令
+  unknown-subcommand: "&c未知的子指令，输入 &e/ds help &c查看帮助。"
+  # 重载成功
+  reloaded: "&a配置文件与消息文件已重载。"
+
+game:
+  # 人数不足：{min} 需要人数，{online} 当前在线
+  not-enough-players: "&c至少需要 &e{min} &c名在线玩家才能开始，当前在线 &e{online} &c人。"
+  # 游戏进行中
+  already-running: "&c游戏已经在进行中。"
+  # 倒计时中
+  already-counting: "&c开局倒计时正在进行中，请稍候。"
+  # 没有进行中的游戏
+  not-running: "&c当前没有正在进行的游戏。"
+  # 自动开局倒计时：{players} 在线人数，{seconds} 秒
+  countdown-start-auto: "&e在线人数已达 &6{players} &e人，&6{seconds} &e秒后自动开始死亡互换！"
+  # 等待期人数不足取消（等待期不在聊天栏刷屏，剩余时间看计分板）
+  waiting-cancelled: "&c在线人数不足，已取消等待。"
+  # 管理员手动开局倒计时：{seconds} 秒
+  countdown-start-manual: "&e管理员发起了一局死亡互换，&6{seconds} &e秒后开始！"
+  # 倒计时播报：{seconds} 剩余秒数
+  countdown-tick: "&7死亡互换将在 &e{seconds} &7秒后开始…"
+  # 倒计时取消
+  countdown-cancelled: "&c在线人数不足，开局倒计时已取消。"
+  # 交换警告开始
+  swap-warning: "&c&l即将交换位置！"
+  # 交换警告动作栏：{seconds} 剩余秒数
+  swap-actionbar: "&c即将交换 &e{seconds} &c秒"
+  # 交换完成
+  swapped: "&d位置已交换！"
+  # 游戏开始：{players} 参与人数
+  started: "&a死亡互换开始！本局参与者：&e{players} &a人。"
+  # 游戏正常结束
+  ended: "&e本局死亡互换已结束。"
+  # 剩余人数不足结束
+  ended-too-few: "&e剩余玩家不足，本局死亡互换结束。"
+  # 管理员强制结束：{player} 操作者
+  stopped: "&c游戏已被 &e{player} &c强制结束。"
+  # 玩家被 GM 复活：{player}
+  revived: "&e玩家 &6{player} &e已复活回到对局！"
+  # 玩家离开：{player} 名字，{remaining} 剩余人数
+  player-left: "&7玩家 &e{player} &7离开了游戏，剩余 &e{remaining} &7人。"
+  game:
+  # 玩家被淘汰：{player} 名字，{remaining} 剩余人数
+  player-dead: "&7玩家 &e{player} &7被淘汰，进入观战。剩余 &e{remaining} &7人。"
+  # 被淘汰的玩家本人提示
+  eliminated: "&c你已被淘汰，进入观察者模式。"
+  # 游戏中途加入的玩家提示
+  spectator-join: "&7游戏进行中，你以观察者身份加入。"
+  # 开局前破坏方块被拦截
+  protect-break: "&c游戏开始前不能破坏方块。"
+  # 开局准备期结束，PVP 开启
+  pvp-enabled: "&a准备时间结束，PVP 已开启！"
+  # 准备期攻击被拦截
+  protect-pvp-grace: "&c准备阶段还不能攻击其他玩家。"
+  # 开局前 PvP 被拦截
+  protect-pvp: "&c对局开始前不能攻击其他玩家。"
+  # 服务器准备重启，禁止再开新局
+  restarting: "&c服务器即将重启，暂时无法开始新对局。"
+  # 下一局冷却：{seconds} 秒
+  cooldown: "&7下一局最快将在 &e{seconds} &7秒后自动开始。"
+
+# ============================================================
+#  观战模式（死亡后）
+# ============================================================
+spectator:
+  # 传送菜单标题：{count} 存活人数
+  menu-title: "&8观战传送 &7({count})"
+  # 菜单里玩家的头像名称
+  entry-name: "&e{player}"
+  entry-lore: "&7点击传送到该玩家身边"
+  # 没有存活玩家时
+  empty: "&7当前没有存活的玩家。"
+  # 传送成功：{player} 目标玩家
+  teleported: "&a已传送到 &e{player}"
+  # 目标已经不在对局中
+  target-gone: "&c该玩家已不在对局中。"
+  # 正在返回大厅
+  lobby-sending: "&7正在返回大厅…"
+  # 服主没有配置返回大厅
+  lobby-unconfigured: "&c服主还没有配置返回大厅（spectator.lobby.server / command）"
+
+# ============================================================
+#  对局结束排名
+# ============================================================
+ranking:
+  header: "&8&m----------&r &c游戏结束 &8&m----------"
+  # 分隔符长度可以按需要调整，建议和计分板风格一致
+  separator: "&8--------------------------------------------------"
+  first: "&6&l第一名： &r&e{player}"
+  second: "&7&l第二名： &r&f{player}"
+  third: "&c&l第三名： &r&c{player}"
+  # 第四名及以后：{rank} 名次，{player} 玩家名
+  other: "&8第 {rank} 名： &7{player}"
+
+# ============================================================
+#  重启倒计时
+# ============================================================
+restart:
+  # {seconds} 剩余秒数
+  message: "&8[&c服务器&8] &7该对局将在 &e{seconds} &7秒后结束......."
+
+# ============================================================
+#  侧边栏计分板
+#  分隔符的长度会直接决定计分板宽度，建议和最长的一行差不多宽
+# ============================================================
+scoreboard:
+  # 第一行标题（计分板顶部）
+  title: "&c&l死亡互换"
+  # 分隔符：21 个短横线，约等于「地址： mc.minecraft.net」的宽度
+  separator: "&7---------------------"
+  # 第四行：{current} 当前在线人数，{max} 最大人数
+  player: "&f在线玩家： &e{current}&7/&e{max}"
+  # 存活玩家：{alive} 当前参与者人数
+  alive: "&f存活玩家： &e{alive}"
+  # 最后一行地址：{domain} 来自 config.yml 的 scoreboard.server-domain
+  # 前面留一个空格是为了视觉上居中，不需要可以删掉
+  server: "&e {domain}"
+  # 人数未达标时的状态行
+  waiting: "&7等待中..."
+  # 等待玩家加入阶段：{seconds} 剩余秒数
+  waiting-timer: "&e等待玩家加入 &6{seconds} &e秒"
+  # 人数达标后的倒计时：{seconds} 剩余秒数
+  starting: "&e即将在 &6{seconds} &e秒后开始"
+  # 游戏进行中（旧文案，保留兼容）
+  running: "&a游戏进行中"
+  # 本局已交换次数：{count}
+  swap-count: "&f交换次数： &e{count}"
+  # 开局准备期剩余：{seconds}
+  pvp-grace: "&ePVP 保护：&6{seconds} &e秒"
+  # 建造/陷阱期：{seconds} 距离下次交换
+  swap-timer: "&e距离交换：&6{seconds} &e秒"
+  # 交换警告：{seconds} 剩余秒数
+  swap-warning: "&c即将交换！&6{seconds} &c秒"
+
+command:
+  help:
+    header: "&8&m----------&r &c死亡互换 &8&m----------"
+    usage: "&7用法：&e/deathswap &7或 &e/ds"
+    start: "&e/ds start &7- 立即开始一局 &8(管理员)"
+    stop: "&e/ds stop &7- 结束当前游戏 &8(管理员)"
+    status: "&e/ds status &7- 查看当前游戏状态"
+    reload: "&e/ds reload &7- 重载配置与消息 &8(管理员)"
+    test: "&e/ds test &7- GM 测试菜单 &8(管理员)"
+    help: "&e/ds help &7- 显示本帮助"
+
+  test:
+    header: "&8&m----------&r &cGM 测试菜单 &8&m----------"
+    swap: "&e/ds test swap &7- 立即触发一次交换"
+    eliminate: "&e/ds test eliminate <玩家> &7- 直接淘汰指定玩家"
+    revive: "&e/ds test revive <玩家> &7- 让观战者复活回到对局"
+    grace: "&e/ds test grace &7- 立即结束 PVP 准备时间"
+    wait: "&e/ds test wait <秒> &7- 减少等待 / 倒计时剩余时间"
+    swapcd: "&e/ds test swapcd <秒> &7- 减少距离下次交换的倒计时"
+    title: "&e/ds test title <start|victory|eliminated> &7- 预览屏幕标题"
+    help: "&e/ds test help &7- 显示本菜单"
+
+# GM 测试指令的反馈
+test:
+  swapped: "&a已手动触发一次交换。"
+  eliminated: "&a已淘汰玩家 &e{player}&a。"
+  revived: "&a已让 &e{player} &a复活回到对局。"
+  cannot-revive: "&c该玩家不是观战者，无法复活。"
+  usage-revive: "&c用法： &e/ds test revive <玩家>"
+  grace-ended: "&a已立即结束准备时间，PVP 已开启。"
+  wait-shortened: "&a已减少 &e{seconds} &a秒，当前剩余 &e{left} &a秒。"
+  not-running: "&c当前没有进行中的对局。"
+  player-not-found: "&c找不到该玩家，或他不在本局对局中。"
+  usage-eliminate: "&c用法： &e/ds test eliminate <玩家>"
+  usage-wait: "&c用法： &e/ds test wait <秒>"
+  usage-swapcd: "&c用法： &e/ds test swapcd <秒>"
+  swapcd-shortened: "&a已减少 &e{seconds} &a秒，距离下次交换还剩 &e{left} &a秒。"
+  usage-title: "&c用法： &e/ds test title <start|victory|eliminated>"
+  title-sent: "&a已发送 &e{type} &a标题。"
+
+status:
+  header: "&8&m----------&r &c游戏状态 &8&m----------"
+  # {state} 状态文本：空闲 / 倒计时 / 进行中
+  state: "&7当前状态：&e{state}"
+  # {online} 在线人数，{min} 开局所需人数
+  online: "&7在线玩家：&e{online} &7人 &8(开局需 &e{min} &7人)"
+  # {seconds} 倒计时剩余秒数
+  countdown: "&7开局倒计时：&e{seconds} &7秒"
+  # {seconds} 等待期剩余秒数
+  waiting: "&7等待玩家加入：&e{seconds} &7秒"
+  # {players} 参与者名单
+  participants: "&7本局参与者：&e{players}"
+  # {value} 已开启 / 已关闭
+  auto-start: "&7自动开局：{value}"
+  # {seconds} 互换间隔
+  interval: "&7互换间隔：&e{seconds} &7秒"
+  enabled: "&a已开启"
+  disabled: "&c已关闭"
