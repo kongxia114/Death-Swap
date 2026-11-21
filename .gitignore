@@ -1,0 +1,23 @@
+# 构建产物
+target/
+out/
+
+# 本地测试服 / 打包发布产物（体积大，不入库）
+run/
+手动测试服务器/
+.打包/
+*.zip
+*.iso
+*.log
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# 临时工具
+临时HTTP服务.bat
+http-server.js
+
+# 其他
+*.tmp

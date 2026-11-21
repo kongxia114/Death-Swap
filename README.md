@@ -217,4 +217,13 @@ mvn -B package
 - 只使用 `org.bukkit.*` 公共 API，不调用 Paper 专有类
 - IDEA 可直接打开项目；测试服、启动脚本与发布包统一放在 `.打包/`（不入库）
 
+### 自动发布（GitHub Actions）
+
+`.github/workflows/release.yml` 会在以下情况自动构建并发布 Release：
+
+- 推送 `v*` 标签（如 `v1.0.0`）
+- 或手动运行 `Build and Release` workflow（可填任意 tag）
+
+发布内容：`target/DeathSwap-*.jar`，同时上传一份 workflow artifact。
+
 更详细的构建、代码结构和实现说明见 [docs/详细说明.md](docs/详细说明.md)。
